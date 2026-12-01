@@ -8,7 +8,7 @@
 
 Seven LangGraph agents that research companies, fact-check the findings and write a comparison report with charts.
 
-**Demo:** Everything runs locally from the steps below. A full run takes a few minutes. It was built for free tiers (Groq, Tavily), so a run can hit Groq's free-tier limits and slow down or fail.
+**Demo:** a live copy is at https://multi-agent-research-frontend.vercel.app (no login). The API behind it sleeps on a free host, so the first load can take about half a minute, and a run takes two to four minutes. A full run on it (Shopify against BigCommerce, basic depth) finished in under four minutes with a written report and four charts. It was built for free tiers (Groq, Tavily), so a run can hit Groq's free-tier limits and slow down or fail. Everything also runs locally from the steps below.
 
 ---
 
