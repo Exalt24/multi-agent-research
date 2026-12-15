@@ -1,6 +1,6 @@
 # Multi-Agent Market Research Platform
 
-[![CI](https://github.com/Exalt24/multi-agent-research/actions/workflows/ci.yml/badge.svg)](https://github.com/Exalt24/multi-agent-research/actions/workflows/ci.yml) (CI installs the backend and runs one self-contained check; a second workflow lints and builds the frontend)
+[![CI](https://github.com/Exalt24/multi-agent-research/actions/workflows/ci.yml/badge.svg)](https://github.com/Exalt24/multi-agent-research/actions/workflows/ci.yml) (CI installs the backend and runs one self-contained check, runs the framework tests in a second job, and a second workflow lints and builds the frontend)
 
 ![A research run: seven agents work through their stages, the fact checker pauses for a human decision, and the report with charts appears](docs/demo.gif)
 
@@ -219,6 +219,7 @@ multi-agent-research/
 │   │   └── main.py          # FastAPI app and rate limiting
 │   ├── test_api.py          # smoke test, needs a running backend
 │   ├── test_output_limit.py # 3 offline asserts, run by CI
+│   ├── frameworks/          # CrewAI and AutoGen versions of the task, tests, mutants
 │   ├── requirements.txt
 │   └── Dockerfile
 ├── frontend/
@@ -235,12 +236,31 @@ multi-agent-research/
 
 ## Testing
 
-Two scripts. `backend/test_output_limit.py` is 3 offline asserts and the only thing CI runs. `backend/test_api.py` is a smoke test. With the backend running, it posts a research request to `http://localhost:8000` and prints the session id and status. It does not open the WebSocket, so it does not wait for or print the report. There are no unit tests for the agents.
+Two scripts, plus the `frameworks` tests described above (CI runs those in their own job). `backend/test_output_limit.py` is 3 offline asserts. `backend/test_api.py` is a smoke test. With the backend running, it posts a research request to `http://localhost:8000` and prints the session id and status. It does not open the WebSocket, so it does not wait for or print the report. There are no unit tests for the agents.
 
 ```bash
 cd backend
 python test_api.py
 ```
+
+## The same task in CrewAI and AutoGen
+
+`backend/frameworks/` runs a three-step slice of the research task (find the facts, compare the prices, write the report) through two other agent frameworks, to see how each one wires the same job. Both run on a scripted stand-in model, so they need no key and no network, and the search results are canned (the same illustrative prices as the demo). The seven LangGraph agents above are unchanged.
+
+- **CrewAI:** a researcher with one search tool, an analyst and a writer in a sequential crew, each task taking the one before it as context.
+- **AutoGen:** a researcher with the same tool and a reviewer take turns in a round robin. The run stops when the reviewer says `APPROVED`, or after 10 messages.
+
+A run of each, saved in `docs/test-runs/`: CrewAI made 5 model calls and 2 tool calls and ran its tasks in order. AutoGen exchanged 7 messages in one review round and stopped on the approval word.
+
+```bash
+cd backend
+python -m venv .venv-frameworks && source .venv-frameworks/bin/activate   # Windows: .\.venv-frameworks\Scripts\activate
+pip install -r requirements-frameworks.txt
+python -m pytest frameworks -q -W ignore::DeprecationWarning   # 14 tests: task order, tool call, termination, failure paths
+python -m frameworks.mutants                                    # 16 wiring changes, one at a time; all 16 caught
+```
+
+A stand-in model proves the wiring, not what a real model would write. These packages stay out of `requirements.txt`, so the API image is unchanged.
 
 ## Troubleshooting
 
