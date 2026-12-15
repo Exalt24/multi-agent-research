@@ -1,0 +1,5 @@
+# Only for backend/frameworks (the CrewAI and AutoGen versions of the research task). The API image does not install these.
+crewai==1.15.52
+autogen-agentchat==0.7.5
+autogen-ext==0.7.5
+pytest==9.2.0

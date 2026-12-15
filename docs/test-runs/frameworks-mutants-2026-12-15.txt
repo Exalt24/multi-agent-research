@@ -1,0 +1,17 @@
+ 1. caught   crew_pipeline.py: crew no longer sequential
+ 2. caught   crew_pipeline.py: analyst loses the researcher's output
+ 3. caught   crew_pipeline.py: researcher loses the search tool
+ 4. caught   crew_pipeline.py: analyst also gets the search tool
+ 5. caught   crew_pipeline.py: task order changed
+ 6. caught   crew_pipeline.py: tool calls no longer recorded
+ 7. caught   crew_pipeline.py: analyst stops labelling data gaps
+ 8. caught   crew_pipeline.py: stand-in failure switch dead
+ 9. caught   autogen_pipeline.py: approval word no longer stops the run
+10. caught   autogen_pipeline.py: message cap removed
+11. caught   autogen_pipeline.py: researcher loses the search tool
+12. caught   autogen_pipeline.py: tool result no longer reflected on
+13. caught   autogen_pipeline.py: speaking order swapped
+14. caught   autogen_pipeline.py: reviewer approves the first draft
+15. caught   autogen_pipeline.py: researcher ignores the review
+16. caught   fixtures.py: pricing lines no longer found
+16 of 16 mutants caught

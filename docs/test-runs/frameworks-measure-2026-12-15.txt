@@ -1,0 +1,17 @@
+task: Compare Shopify vs BigCommerce
+stand-in model, offline, no key
+
+CrewAI (sequential process, 3 agents, 3 tasks, 1 tool)
+  tasks run in order: Market Researcher -> Data Analyst -> Report Writer
+  model calls: 5 (researcher 3, analyst 1, writer 1)
+  tool calls: 2 (Shopify, BigCommerce)
+  final report: 5 lines, 161 characters
+  median wall time over 20 runs: 67 ms
+
+AutoGen (round robin, researcher + reviewer, stop on APPROVED or 10 messages)
+  messages in the transcript: 7 (5 TextMessage, 1 ToolCallRequestEvent, 1 ToolCallExecutionEvent)
+  model calls: 5 (researcher 3, reviewer 2)
+  tool calls: 2 in 1 request
+  review rounds before approval: 1
+  stop reason: Text 'APPROVED' mentioned
+  median wall time over 20 runs: 6 ms
