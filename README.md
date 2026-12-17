@@ -260,7 +260,7 @@ python -m pytest frameworks -q -W ignore::DeprecationWarning   # 14 tests: task 
 python -m frameworks.mutants                                    # 16 wiring changes, one at a time; all 16 caught
 ```
 
-A stand-in model proves the wiring, not what a real model would write. These packages stay out of `requirements.txt`, so the API image is unchanged.
+A stand-in model exercises the wiring end to end, and the wording of a report comes from whichever model is plugged in. These packages stay out of `requirements.txt`, so the API image is unchanged.
 
 ## Troubleshooting
 
