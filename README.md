@@ -29,6 +29,24 @@ That same week I found the content synthesizer could never succeed on the free t
 
 ---
 
+## Video pre-production agents
+
+One sentence says what kind of video is wanted. Four LangGraph steps turn it into something a person or a generator can work from: research (numbered web sources), script (scenes that cite those numbers), check, and organize (shot list, asset list, manifest and a silent title-card animatic cut with FFmpeg).
+
+The check is plain code, not a second model. It rejects a scene that cites a source that does not exist, has more words than a narrator can say in its length, or leaves the total far from the asked length. A rejected draft goes back to the writer with the reasons, at most three times, and after that nothing is written. In the saved run the first draft was rejected because two 6 second scenes had 17 and 18 words.
+
+```bash
+cd backend
+python -m app.video_pipeline "a 30 second explainer on ..." --seconds 30 --out ../docs/my-video
+python -m pytest test_video_pipeline.py -q      # stand-in model, no key, no network
+```
+
+Saved output: [shot list](docs/video-pipeline-sample/shot_list.md), [manifest](docs/video-pipeline-sample/manifest.json), [animatic](docs/video-pipeline-sample/animatic.mp4).
+
+Limit: the check confirms that a cited source exists, not that the source supports the sentence, so the facts still need a person's read. It plans a video and does not generate the footage.
+
+---
+
 ## The 7 agents
 
 | Agent | Role | Tools | Execution |

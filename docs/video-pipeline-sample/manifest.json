@@ -1,0 +1,114 @@
+{
+  "brief": "a 30 second explainer on why AI agents need a checker step before their output ships",
+  "seconds": 30,
+  "drafts": 2,
+  "scenes": [
+    {
+      "seconds": 6,
+      "narration": "AI agents follow patterns like planning and reflection to solve tasks.",
+      "visual": "Animated flowchart highlighting planning, reflection, and tool\u2011use nodes.",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "seconds": 6,
+      "narration": "But without a final check, errors can slip into the output.",
+      "visual": "Screen shows generated text with subtle glitches and a blinking error icon.",
+      "sources": [
+        2
+      ]
+    },
+    {
+      "seconds": 6,
+      "narration": "A checker step verifies results, catching mistakes before they ship.",
+      "visual": "A checklist appears, ticking off validation items and flagging issues.",
+      "sources": [
+        2,
+        3
+      ]
+    },
+    {
+      "seconds": 6,
+      "narration": "Tools like AI detectors ensure content isn\u2019t plagiarized or fabricated.",
+      "visual": "AI detector UI scans text, highlighting any copied or synthetic sections.",
+      "sources": [
+        3
+      ]
+    },
+    {
+      "seconds": 6,
+      "narration": "This extra layer keeps agents reliable, safe, and trustworthy for users.",
+      "visual": "Happy user icons receive a green \u201capproved\u201d badge over the AI output.",
+      "sources": [
+        5
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "title": "Andrew Ng On AI Agentic Workflows And Their Potential... - YouTube",
+      "url": "https://www.youtube.com/watch?v=q1XFm21I-VQ",
+      "snippet": "He describes major agentic workflow design patterns \u2014 such as reflection, tool use, planning, and multi- agent collaboration \u2014 and why they're a powerful tool for developing LLM-based applications. Introductory remarks are offered by Snowflake CEO Sridhar Ramaswamy."
+    },
+    {
+      "id": 2,
+      "title": "Building effective AI agents \\ Anthropic",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "snippet": "Practical guidance from Anthropic on building reliable AI agents , from simple composable patterns to fully autonomous systems. Agents , on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks."
+    },
+    {
+      "id": 3,
+      "title": "AI Detector - Trusted AI Checker for ChatGPT, GPT-6 & Gemini",
+      "url": "https://www.zerogpt.com/",
+      "snippet": "AI Checker & AI Detector Free for AI GPT Plagiarism by ZeroGPT.Detect whether a Video is AI -generated or Authentic in seconds using advanced analysis. Plagiarism Checker ."
+    },
+    {
+      "id": 4,
+      "title": "OpenMontageInc/OpenMontage: Create and edit videos with AI agents .",
+      "url": "https://github.com/OpenMontageInc/OpenMontage",
+      "snippet": "\"Create a cinematic 30 - second trailer for a sci-fi concept: humanity receives a warning from 1000 years in the future\". \"Make a 90-second animated explainer about quantum computing for middle school students, with a fun narrator voice and custom soundtrack\"."
+    },
+    {
+      "id": 5,
+      "title": "How to Start a Faceless YouTube Channel With AI in 7 Steps",
+      "url": "https://synthesys.io/blog/faceless-youtube-channel/",
+      "snippet": "How do you start a faceless YouTube channel with AI , step by step ? Pick a niche you have a view on, list your topics, then script, voice, build, assemble and upload each video. AI does most of the production. You set the angle, check every number in the script and decide what ships ."
+    },
+    {
+      "id": 6,
+      "title": "explainer -video Alternatives (2026) \u2014 Ranked AI Agents",
+      "url": "https://www.theagenticleaderboard.com/alternatives/explainer-video/",
+      "snippet": "As of December 2026, the top alternatives to explainer -video are rust-anything, fast-anything, opengame, FreeHand, agy-fast, clipy, mobile- agent -testers and sleepytoken \u2014 open-source Coding & Software Engineering agents launched in the last 30 days, ranked by Momentum Score."
+    }
+  ],
+  "assets": [
+    {
+      "scene": 1,
+      "needs": "Animated flowchart highlighting planning, reflection, and tool\u2011use nodes.",
+      "status": "to generate"
+    },
+    {
+      "scene": 2,
+      "needs": "Screen shows generated text with subtle glitches and a blinking error icon.",
+      "status": "to generate"
+    },
+    {
+      "scene": 3,
+      "needs": "A checklist appears, ticking off validation items and flagging issues.",
+      "status": "to generate"
+    },
+    {
+      "scene": 4,
+      "needs": "AI detector UI scans text, highlighting any copied or synthetic sections.",
+      "status": "to generate"
+    },
+    {
+      "scene": 5,
+      "needs": "Happy user icons receive a green \u201capproved\u201d badge over the AI output.",
+      "status": "to generate"
+    }
+  ],
+  "animatic": "animatic.mp4"
+}

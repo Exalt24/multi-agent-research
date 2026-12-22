@@ -22,6 +22,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Offline test
         run: python test_output_limit.py
+      - name: Video pipeline tests (stand-in model, offline)
+        run: pip install pytest && python -m pytest test_video_pipeline.py -q -W ignore::DeprecationWarning
 
   frameworks:
     runs-on: ubuntu-latest
