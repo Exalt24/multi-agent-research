@@ -63,7 +63,7 @@ The coordinator's output is used, not decorative. Its priorities become the sear
 
 ## The human-in-the-loop gate
 
-There is exactly one. After the fact checker writes its report, the backend looks for the words "unverified", "could not verify", "insufficient evidence" or "contradictory". If any appear, the run pauses. The browser shows an approval modal with a preview of the report and two choices, continue or stop. If nobody answers within 300 seconds, the run continues. If the approval mechanism itself errors, the run also continues.
+There is exactly one. After the fact checker writes its report, the backend looks for the words "unverified", "could not verify", "insufficient evidence" or "contradictory". If any appear, the run pauses. The browser shows an approval modal with a preview of the report and two choices, continue or stop. Stop ends the run there, with no report and no charts. If nobody answers within 300 seconds, the run continues. If the approval mechanism itself errors, the run also continues.
 
 ## Architecture
 
@@ -254,7 +254,7 @@ multi-agent-research/
 
 ## Testing
 
-Two scripts, plus the `frameworks` tests described above (CI runs those in their own job). `backend/test_output_limit.py` is 3 offline asserts. `backend/test_api.py` is a smoke test. With the backend running, it posts a research request to `http://localhost:8000` and prints the session id and status. It does not open the WebSocket, so it does not wait for or print the report. There are no unit tests for the agents.
+Two scripts, plus the `frameworks` tests described above (CI runs those in their own job). `backend/test_output_limit.py` is 3 offline asserts. `backend/test_api.py` is a smoke test. With the backend running, it posts a research request to `http://localhost:8000` and prints the session id and status. It does not open the WebSocket, so it does not wait for or print the report. `backend/test_approval_gate.py` runs the real graph and fact checker with a stand-in model and checks that stopping at the gate writes no report, while continuing or not answering does. The other six agents have no unit tests.
 
 ```bash
 cd backend
@@ -289,7 +289,7 @@ A stand-in model exercises the wiring end to end, and the wording of a report co
 
 ## Next steps
 
-- Unit and integration tests for the agents, beyond the smoke test and the 3 output limit asserts.
+- Unit and integration tests for the agents, beyond the smoke test, the gate test and the 3 output limit asserts.
 - Authentication and per-user accounts.
 - Storing past research and making it searchable (search results are cached today).
 

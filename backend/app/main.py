@@ -214,6 +214,16 @@ async def start_research(body: ResearchRequest, request: Request):
                     analysis_depth=body.analysis_depth,
                     session_id=session_id
                 )
+                if final_state.get("workflow_status") == "failed":
+                    errors = final_state.get("errors") or [{}]
+                    print(f">>> Research stopped for session {session_id}")
+                    await ws_manager.send_update(session_id, {
+                        "type": "workflow_failed",
+                        "session_id": session_id,
+                        "error": errors[-1].get("error", "Workflow stopped")
+                    })
+                    return
+
                 print(f">>> Research completed for session {session_id}")
 
                 # Send final results via WebSocket

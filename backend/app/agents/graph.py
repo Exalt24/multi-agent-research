@@ -148,9 +148,14 @@ def create_research_graph(ws_manager=None):
     workflow.add_edge("data_analyst", "fact_checker")
 
     # PARALLEL STAGE 2: Output Phase (15s speedup)
-    # Fact checker fans out to both output agents simultaneously
-    workflow.add_edge("fact_checker", "content_synthesizer")
-    workflow.add_edge("fact_checker", "data_viz")
+    # Fact checker fans out to both output agents simultaneously, unless the person at the
+    # approval gate stopped the run: then nothing downstream may be written.
+    def after_fact_check(state: MarketResearchState):
+        if state.get("workflow_status") == "failed":
+            return END
+        return ["content_synthesizer", "data_viz"]
+
+    workflow.add_conditional_edges("fact_checker", after_fact_check, ["content_synthesizer", "data_viz", END])
 
     # Both output agents converge to END
     # Workflow completes when BOTH finish
@@ -222,8 +227,9 @@ async def run_research(
     # Run the graph
     final_state = await graph.ainvoke(initial_state)
 
-    # Mark completion
+    # Mark completion; a run the person stopped stays "failed"
     final_state["completed_at"] = datetime.utcnow().isoformat()
-    final_state["workflow_status"] = "completed"
+    if final_state.get("workflow_status") != "failed":
+        final_state["workflow_status"] = "completed"
 
     return final_state
