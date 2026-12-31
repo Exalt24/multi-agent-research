@@ -26,6 +26,8 @@ jobs:
         run: pip install pytest && python -m pytest test_video_pipeline.py -q -W ignore::DeprecationWarning
       - name: Approval gate tests (stand-in model, offline)
         run: python -m pytest test_approval_gate.py -q -W ignore::DeprecationWarning
+      - name: Late page tests (offline)
+        run: python -m pytest test_late_join.py -q -W ignore::DeprecationWarning
 
   frameworks:
     runs-on: ubuntu-latest

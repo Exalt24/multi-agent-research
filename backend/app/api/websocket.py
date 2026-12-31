@@ -1,9 +1,12 @@
 """WebSocket manager for real-time agent status updates."""
 
 from fastapi import WebSocket, WebSocketDisconnect
-from typing import Dict, Set
+from typing import Dict, List, Set
 import json
 import asyncio
+
+
+MAX_SESSIONS_KEPT = 20  # a finished report sits in the history, so the oldest run is dropped to bound memory
 
 
 class WebSocketManager:
@@ -12,6 +15,8 @@ class WebSocketManager:
     def __init__(self):
         # session_id -> Set of WebSocket connections
         self.active_connections: Dict[str, Set[WebSocket]] = {}
+        # session_id -> every message sent for that run, oldest session first
+        self.history: Dict[str, List[str]] = {}
         self._lock = asyncio.Lock()
 
     async def connect(self, websocket: WebSocket, session_id: str):
@@ -23,6 +28,10 @@ class WebSocketManager:
         """
         await websocket.accept()
         async with self._lock:
+            # The run starts before the page can open its socket, so what was already sent is sent again first.
+            # Sending under the lock keeps a newer message from arriving ahead of an older one.
+            for past in self.history.get(session_id, []):
+                await websocket.send_text(past)
             if session_id not in self.active_connections:
                 self.active_connections[session_id] = set()
             self.active_connections[session_id].add(websocket)
@@ -51,13 +60,14 @@ class WebSocketManager:
             session_id: Research session ID
             message: Update message to send
         """
+        json_message = json.dumps(message)
         async with self._lock:
+            self.history.setdefault(session_id, []).append(json_message)
+            while len(self.history) > MAX_SESSIONS_KEPT:
+                del self.history[next(iter(self.history))]
             connections = self.active_connections.get(session_id, set()).copy()
 
         if connections:
-            # Prepare message
-            json_message = json.dumps(message)
-
             # Send to all connections
             disconnected = []
             for connection in connections:
