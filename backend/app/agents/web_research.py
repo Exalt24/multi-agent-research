@@ -49,6 +49,7 @@ Analyze the search results and extract:
 5. Customer sentiment from reviews
 
 Be factual and cite sources. If information isn't found, say so clearly.
+Write about the one company named under "Company" only. Any other company in the query gets its own profile, so give it no section here.
 
 FORMATTING RULES:
 - Use ## for section headers (H2)
